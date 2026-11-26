@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomly | Daily Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card">
+            <div class="login-flower">🌿 🌸</div>
+            <h1>Bloomly</h1>
+            <p class="login-subtitle">A little progress every day.</p>
+
+            <form id="loginForm">
+                <label for="username">Your Name</label>
+                <input type="text" id="username" placeholder="Enter your name" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password" required>
+
+                <button type="submit" class="main-btn">Enter Bloomly ✨</button>
+            </form>
+            <p class="login-note">Your personal space to plan, focus and grow.</p>
+        </div>
+    </div>
+
+    <!-- Main Website -->
+    <div class="app" id="app" style="display: none;">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="brand-icon">🌸</span>
+                <h2>Bloomly</h2>
+            </div>
+
+            <p class="nav-heading">MENU</p>
+            <nav>
+                <a href="#dashboard" class="nav-link active">🏡 Dashboard</a>
+                <a href="#tasks" class="nav-link">📝 My Tasks</a>
+                <a href="#weekly" class="nav-link">📅 Weekly Overview</a>
+                <a href="#tips" class="nav-link">🌱 Productivity Tips</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="mini-flower">✿</div>
+                <p>Grow at your own pace.</p>
+                <button id="logoutBtn" class="logout-btn">Log Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div>
+                    <p class="top-small">YOUR PERSONAL PLANNER 🌿</p>
+                    <h2>Hello, <span id="welcomeName">Friend</span>!</h2>
+                </div>
+                <button id="themeToggle" class="theme-btn">☀️ Light Mode</button>
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page-section">
+
+                <div class="hero">
+                    <div>
+                        <p class="hero-label">A FRESH START, EVERY DAY ✨</p>
+                        <h1>Make Today<br>Beautiful.</h1>
+                        <p>Plan your tasks, celebrate small wins, and keep growing.</p>
+                        <a href="#tasks" class="hero-btn">Plan My Day →</a>
+                    </div>
+                    <div class="hero-art">🌿<br>🌸</div>
+                    <span class="hero-decoration">✿</span>
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Tasks</span>
+                            <span class="stat-icon">📋</span>
+                        </div>
+                        <h2 id="totalTasks">0</h2>
+                        <p>All your tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Completed</span>
+                            <span class="stat-icon">🌼</span>
+                        </div>
+                        <h2 id="completedTasks">0</h2>
+                        <p>Tasks finished</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending</span>
+                            <span class="stat-icon">⏳</span>
+                        </div>
+                        <h2 id="pendingTasks">0</h2>
+                        <p>Still to do</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Progress</span>
+                            <span class="stat-icon">🌱</span>
+                        </div>
+                        <h2 id="progressPercent">0%</h2>
+                        <p>Daily progress</p>
+                    </div>
+                </div>
+
+                <!-- Progress -->
+                <div class="progress-card">
+                    <div class="section-title">
+                        <div>
+                            <h3>Today's Progress 🌿</h3>
+                            <p>Every small step counts.</p>
+                        </div>
+                        <strong id="progressLabel">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions ✨</h3>
+                    <div class="quick-buttons">
+                        <button id="quickAddBtn">＋ Add New Task</button>
+                        <button id="showAllBtn">☷ View All Tasks</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks -->
+            <section id="tasks" class="page-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="top-small">STAY ORGANIZED 🌸</p>
+                        <h2>My Daily Tasks</h2>
+                        <p>Add your plans and make your day count.</p>
+                    </div>
+                </div>
+
+                <div class="task-form-card">
+                    <h3 id="formHeading">Add a New Task ✿</h3>
+                    <form id="taskForm">
+                        <input type="hidden" id="editTaskId">
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="taskTitle">Task Name</label>
+                                <input type="text" id="taskTitle" placeholder="What do you need to do?" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskCategory">Category</label>
+                                <select id="taskCategory">
+                                    <option value="Personal">Personal</option>
+                                    <option value="Study">Study</option>
+                                    <option value="Work">Work</option>
+                                    <option value="Health">Health</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskDate">Due Date</label>
+                                <input type="date" id="taskDate">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskPriority">Priority</label>
+                                <select id="taskPriority">
+                                    <option value="Normal">Normal</option>
+                                    <option value="Important">Important</option>
+                                    <option value="Urgent">Urgent</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="main-btn" id="submitTaskBtn">＋ Add Task</button>
+                        <button type="button" class="cancel-btn" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+                    </form>
+                </div>
+
+                <div class="task-list-card">
+                    <div class="task-list-heading">
+                        <div>
+                            <h3>Your Task List 🌷</h3>
+                            <p>One task at a time.</p>
+                        </div>
+                        <button id="clearCompletedBtn" class="clear-btn">Clear Completed</button>
+                    </div>
+
+                    <div class="filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div id="taskList" class="task-list">
+                        <div class="empty-state">
+                            <span>🌱</span>
+                            <h3>Your garden is waiting!</h3>
+                            <p>Add your first task to get started.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Overview -->
+            <section id="weekly" class="page-section">
+                <div class="section-heading">
+                    <p class="top-small">YOUR WEEK IN BLOOM 🌼</p>
+                    <h2>Weekly Overview</h2>
+                    <p>See how many tasks you complete each day.</p>
+                </div>
+
+                <div class="weekly-grid" id="weeklyGrid"></div>
+            </section>
+
+            <!-- Tips -->
+            <section id="tips" class="page-section">
+                <div class="section-heading">
+                    <p class="top-small">A LITTLE INSPIRATION 🍃</p>
+                    <h2>Productivity Tips</h2>
+                    <p>Simple habits for a more organized day.</p>
+                </div>
+
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <span>🌞</span>
+                        <h3>Start Early</h3>
+                        <p>Begin your day with one small task to build momentum.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span>🎯</span>
+                        <h3>Set Priorities</h3>
+                        <p>Focus on the most important tasks first.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span>💧</span>
+                        <h3>Take Breaks</h3>
+                        <p>Give yourself time to rest and refresh your mind.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span>📵</span>
+                        <h3>Avoid Distractions</h3>
+                        <p>Keep your attention on one task at a time.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span>🌷</span>
+                        <h3>Celebrate Wins</h3>
+                        <p>Be proud of every task you successfully complete.</p>
+                    </div>
+                    <div class="tip-card">
+                        <span>🌙</span>
+                        <h3>Plan Tomorrow</h3>
+                        <p>Prepare your next day's tasks before going to sleep.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How to Use -->
+            <section class="page-section">
+                <div class="section-heading">
+                    <p class="top-small">GETTING STARTED ✨</p>
+                    <h2>How to Use Bloomly</h2>
+                </div>
+
+                <div class="instructions-card">
+                    <div class="instruction-item">
+                        <span>01</span>
+                        <div>
+                            <h3>Add a Task</h3>
+                            <p>Write your task name and choose its category, date, and priority.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span>02</span>
+                        <div>
+                            <h3>Manage Your Tasks</h3>
+                            <p>Edit, delete, or mark your tasks as completed whenever needed.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span>03</span>
+                        <div>
+                            <h3>Track Your Progress</h3>
+                            <p>Check your dashboard to see your daily task progress.</p>
+                        </div>
+                    </div>
+                    <div class="instruction-item">
+                        <span>04</span>
+                        <div>
+                            <h3>Stay Consistent</h3>
+                            <p>Keep planning every day and celebrate your achievements.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quote -->
+            <section class="quote-section">
+                <span>🌸</span>
+                <h2 id="quoteText">"Small steps every day lead to big changes."</h2>
+                <p>Keep growing. Keep glowing.</p>
+            </section>
+
+            <footer>
+                <div class="footer-flower">✿ 🌿 ✿</div>
+                <h3>Bloomly</h3>
+                <p>Your daily planner, your little garden of progress.</p>
+                <p class="copyright">Created with care by Esha Abbasi © 2026</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
